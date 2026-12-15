@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saigon, on foot and by the bowl</title>
+<meta name="claude:search" content="A visitor's guide to Ho Chi Minh City (Saigon) for international tourists, covering sights, local food and drinks. Search or filter the cards, then open Google Maps to find or get directions to each one. A mustard-yellow and shutter-green city guide.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbfaf4;--ink:#14332b;--card:#fff;--line:#d9ddd0;--hero:#f0b52e;--heroink:#14332b;--btn:#1d5c48;--btnink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f211c;--ink:#eef2e6;--card:#17302a;--line:#2d4a41;--hero:#c78f17;--heroink:#0f211c;--btn:#f0b52e;--btnink:#14332b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f211c;--ink:#eef2e6;--card:#17302a;--line:#2d4a41;--hero:#c78f17;--heroink:#0f211c;--btn:#f0b52e;--btnink:#14332b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+header{background:var(--hero);color:var(--heroink)}
+.wrap{max-width:62rem;margin:auto;padding:1.25rem}
+h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.08;font-weight:800;margin:1.5rem 0 .5rem;max-width:14ch}
+.arches{display:flex;gap:.6rem;height:4rem;overflow:hidden;margin-top:1.5rem}
+.arches i{flex:0 0 2.6rem;background:#1d5c48;border-radius:2rem 2rem 0 0;border:4px solid #fbfaf4;border-bottom:0}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:2rem;padding:.45rem 1rem}
+button{cursor:pointer}
+button[aria-pressed="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+input{flex:1 1 12rem}
+:focus-visible{outline:3px solid var(--hero);outline-offset:2px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem;display:flex;flex-direction:column}
+h2{font-size:1.2rem;margin:0 0 .35rem}
+h2.group{grid-column:1/-1;font-size:1.6rem;margin:1.25rem 0 0}
+article p{margin:0 0 1rem;flex:1}
+.links{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+a{color:inherit;font-weight:600}
+a.go{background:var(--btn);color:var(--btnink);text-decoration:none;border-radius:2rem;padding:.4rem 1rem}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem}
+dt{font-weight:600}dd{margin:0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Saigon, on foot and by the bowl</h1>
+<p>Where to go, what to eat and what to drink in Ho Chi Minh City.</p>
+<div class="arches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<button data-c="all" aria-pressed="true">All</button>
+<button data-c="see" aria-pressed="false">Attractions</button>
+<button data-c="fun" aria-pressed="false">Activities</button>
+<button data-c="food" aria-pressed="false">Local food</button>
+<button data-c="coffee" aria-pressed="false">Coffee & tea</button>
+<button data-c="dessert" aria-pressed="false">Desserts</button>
+<button data-c="bar" aria-pressed="false">Bars</button>
+<button data-c="event" aria-pressed="false">Events</button>
+<button data-c="try" aria-pressed="false">Must-try dishes</button>
+<button data-c="other" aria-pressed="false">Other</button>
+<button data-c="shop" aria-pressed="false">Shop</button>
+<button data-c="veg" aria-pressed="false">Vegetarian</button>
+<button data-c="halal" aria-pressed="false">Halal</button>
+<input id="q" type="search" placeholder="Search, for example market or coffee" aria-label="Search the guide">
+</div>
+<div id="list"></div>
+<p id="none" hidden>Nothing matches. Try a shorter word or choose All.</p>
+<h2 style="margin-top:2.5rem">Useful Vietnamese</h2>
+<dl>
+<dt lang="vi">Xin chào</dt><dd>Hello</dd>
+<dt lang="vi">Cảm ơn</dt><dd>Thank you</dd>
+<dt lang="vi">Bao nhiêu tiền?</dt><dd>How much is it?</dd>
+<dt lang="vi">Không cay</dt><dd>Not spicy</dd>
+<dt lang="vi">Tính tiền</dt><dd>The bill, please</dd>
+</dl>
+<p>Check opening hours and ticket prices on Google Maps before you go.</p>
+</main>
+<script>
+// [category, name, description, Google Maps query]
+const places=[
+["see","War Remnants Museum","A sobering museum about the Vietnam War. Some photographs are graphic.","War Remnants Museum"],
+["see","Independence Palace","The former presidential palace, preserved with its 1960s interiors.","Independence Palace"],
+["see","Central Post Office","A grand French-era post office that still handles mail. Send a postcard.","Saigon Central Post Office"],
+["see","Notre-Dame Cathedral","The red-brick landmark beside the Post Office. Restoration work may limit entry.","Notre-Dame Cathedral Basilica of Saigon"],
+["see","Jade Emperor Pagoda","An atmospheric temple full of incense and carved figures. Dress modestly.","Jade Emperor Pagoda"],
+["see","Ben Thanh Market","The famous central market for souvenirs and snacks. Bargaining is normal at many stalls.","Ben Thanh Market"],
+["see","Cu Chi Tunnels","A wartime tunnel network outside the city. Plan at least half a day.","Cu Chi Tunnels"],
+["see","Nguyen Hue Walking Street","A wide promenade that comes alive in the evening.","Nguyen Hue Walking Street"],
+["eat","Phở","Rice noodle soup with beef or chicken, served with fresh herbs.","pho"],
+["eat","Bánh mì","A crisp baguette filled with pâté, meats, pickles and coriander.","banh mi"],
+["eat","Cơm tấm","Broken rice with grilled pork, egg and fish sauce dressing.","com tam"],
+["eat","Gỏi cuốn","Fresh rice paper rolls, often with shrimp and pork, and a dipping sauce.","goi cuon"],
+["eat","Bánh xèo","A crispy turmeric pancake. Wrap pieces in greens and dip.","banh xeo"],
+["drink","Cà phê sữa đá","Strong iced coffee with sweetened condensed milk.","ca phe sua da coffee"],
+["drink","Egg coffee","Coffee topped with a sweet, creamy egg yolk foam. It began in Hanoi.","egg coffee"],
+["drink","Nước mía","Fresh sugarcane juice, often with a squeeze of kumquat.","nuoc mia sugarcane juice"],
+["drink","Coconut water","A chilled young coconut, good on a hot afternoon.","fresh coconut drink"]
+];
+// [category, name, note, address, price in thousand VND, diet]
+const sheet=`eat|Hồ Thị Kỷ Night Food Street|Street food behind the flower market: bò lá lốt, skewers. Near HCMUT Campus 1.|Hẻm 52 Hồ Thị Kỷ, District 10|25–70
+eat|Cơm Tấm Ba Ghiền|Broken rice with a huge grilled pork chop.|84 Đặng Văn Ngữ, Phú Nhuận|65–110
+eat|Bánh Mì Hòa Mã|Sizzling skillet of eggs, cold cuts and pâté with baguette.|53 Cao Thắng, District 3|50–75
+eat|Bánh Mì Bảy Hổ|Street cart with homemade pâté and roast pork.|19 Huỳnh Khương Ninh, District 1|25–35
+eat|Phở Hòa Pasteur|Classic Southern beef phở with plenty of herbs.|260C Pasteur, District 3|85–110
+eat|Bánh Xèo 46A|Crispy crepes with shrimp and pork.|46A Đinh Công Tráng, District 1|100–150
+eat|Hủ Tiếu Hồng Phát||389 Võ Văn Tần, Bàn Cờ|100–220
+eat|Vĩnh Khánh Snail & Seafood Street|Low stools, garlic-butter snails, grilled scallops.|Vĩnh Khánh Street, District 4|80–200
+eat|Bột Chiên Đạt Thành|Fried rice-flour cakes with egg.|277 Võ Văn Tần, District 3|35–50
+eat|Hồ Con Rùa Street Snacks|Evening hangout: grilled rice paper, fish balls.|Công trường Quốc Tế, District 3|15–40
+eat|Khu Ẩm Thực Làng Đại Học|Student night market near HCMUT Campus 2.|Đông Hòa, Dĩ An / Thủ Đức|20–80
+eat|Quán Cơm Chay Thanh Lương|Budget vegetarian rice plates and bún Huế.|545A Đường 3 Tháng 2, District 10|20–50|veg
+eat|Nhà Hàng Chay Mộc Nhiên|Lotus-leaf rice and mushroom hotpot.|319/4 Sư Vạn Hạnh, District 10|40–150|veg
+eat|Liên Hoa Chay|Garden courtyard with over 200 plant-based dishes.|497/35 Sư Vạn Hạnh, District 10|50–100|veg
+eat|Cơm Chay Tín Nghĩa|Century-old vegetarian eatery near Bến Thành Market.|9 Trần Hưng Đạo, District 1|35–70|veg
+eat|Bánh Mì Xanh|Vegan bánh mì with mushrooms and tofu.|38 Lê Thị Riêng, District 1|25–45|veg
+eat|Bông Súng Vegetarian Food & Coffee|Vegan bánh xèo, claypot tofu, spring rolls.|86 Nguyễn Du, District 1|60–130|veg
+eat|Hum Vegetarian, Café & Restaurant|Garden villa, good for group dinners.|32 Võ Văn Tần, District 3|120–280|veg
+eat|Quán chay Mộc Lâm Duyên||212B/D9 Nguyễn Trãi, Cầu Ông Lãnh|40–80|veg
+eat|Buddha Chay 2||5 Nguyễn Chí Thanh, An Đông|100–335|veg
+eat|Hikari Vegetarian Cafe Q1||5/47 Nguyễn Trung Ngạn, Quận 1|40–100|veg
+eat|Phở Muslim|Halal beef phở in a quiet alley.|TK25/18 Trần Hưng Đạo, District 1|70–120|halal
+eat|Quán Cơm Tấm Halal & Phở Rahim|Halal phở by day, broken rice in the evening.|45 Nam Kỳ Khởi Nghĩa, District 1|60–120|halal
+eat|Jamilah Halal Food & Coffee|Halal bánh mì, phở, nasi lemak, teh tarik.|16 Nguyễn An Ninh, District 1|80–160|halal
+eat|Kedai Muslim Halal Al-Amin|Halal Vietnamese and Malay comfort food.|31 Nguyễn An Ninh, District 1|70–150|halal
+eat|The Daun Restaurant|Halal Vietnamese, Singaporean and Malay dishes.|48 Lê Lai, District 1|80–180|halal
+eat|Halal@Saigon|Vietnamese classics and rendang opposite the central mosque.|31 Đông Du, District 1|90–220|halal
+eat|Halal Street Food Zahir|Quick, affordable halal meals.|68 Đông Du, District 1|40–90|halal
+eat|The Running Bean|Food and drinks.|115 Hồ Tùng Mậu, Sài Gòn|50–220
+eat|The Vagabond|Pastry and patisserie.|9 Trần Cao Vân, Sài Gòn|30–360
+drink|Cà Phê Vợt Cheo Leo|Sock-filtered coffee since 1938.|109/36 Nguyễn Thiện Thuật, District 3|20–35
+drink|Cà Phê Bệt|Iced coffee sitting on the park pavement.|30/4 Park, Hàn Thuyên, District 1|20–30
+drink|The Cafe Apartment|A block full of independent cafés.|42 Nguyễn Huệ, District 1|45–85
+drink|The Workshop|Specialty coffee, second floor.|27 Ngô Đức Kế, Sài Gòn|50–220
+drink|Tonkin Egg Coffee & Herbal Tea|Egg coffee, first floor.|27 Ngô Đức Kế, Sài Gòn|49–89
+drink|Between Us|Matcha.|57B Tú Xương, Xuân Hòa|25–200
+drink|Kocha Matcha Spot|Matcha.|47/3 Phạm Ngọc Thạch, Xuân Hòa|89–399
+drink|Morico Lê Lợi|Matcha.|30 Lê Lợi, Sài Gòn|70–165
+drink|Sugar High|Chocolate, bakes and café.|55d Phạm Ngọc Thạch, Xuân Hòa|45–125
+drink|Maison Marou|Chocolate drinks.|167-169 Calmette, Bến Thành|70–140
+drink|Refined Saigon|Bar.|14 Tôn Thất Đạm, Sài Gòn|100–400
+drink|Layla - Eatery & Bar|Food and drinks, second floor.|63 Đông Du, Sài Gòn|200–600
+drink|Angels’ Share|Bar.|178 Pasteur, Sài Gòn|300–400
+drink|Cộng Cà Phê|Retro café known for coconut coffee.|26 Lý Tự Trọng, District 1|45–75
+drink|Chè Hà Ký|Chinese-Vietnamese sweet soups and jellies.|138 Châu Văn Liêm, District 5|30–55
+drink|Nước Mía Vườn Cau|Fresh sugarcane juice with kumquat.|259 Lê Văn Sỹ, Tân Bình|15–25
+drink|Anh Coffee Roastery|Terracotta red-brick café.|200 Pasteur, Xuân Hòa|50–80
+see|Hồ Thị Kỷ Flower Market|24/7 wholesale flower market.|Hẻm 52 Hồ Thị Kỷ, District 10|Free
+see|Chợ Lớn & Thiên Hậu Pagoda|Chinatown alleys and an incense-filled pagoda.|710 Nguyễn Trãi, District 5|Free
+see|War Remnants Museum|Modern history museum. Some photographs are graphic.|28 Võ Văn Tần, District 3|40
+see|Museum of Fine Arts||97 Phó Đức Chính, Bến Thành|60
+see|Independence Palace|1960s landmark with war rooms and gardens.|135 Nam Kỳ Khởi Nghĩa, District 1|40–65
+see|Saigon Central Post Office & Book Street|French-era post office and bookshop street.|2 Công xã Paris, District 1|Free
+see|Saigon Waterbus, Bạch Đằng|River bus, lovely at sunset.|10B Tôn Đức Thắng, District 1|15 one way
+see|FITO Museum|Traditional Vietnamese medicine in a wooden house.|41 Hoàng Dư Khương, District 10|180
+see|Tôn Thất Đạm Apartment|Drinks and craft workshops in a nostalgic block.|14 Tôn Thất Đạm, District 1|
+see|Múa rối nước Phương Nam|Water puppet theatre.|2 Nguyễn Bỉnh Khiêm, District 1|120
+see|Landmark 81 Ice Rink|Ice skating.|720A Điện Biên Phủ|
+see|Infinity Racing|Karting.|161 Võ Nguyên Giáp, An Khánh|250–400
+see|TGC Speedway|Karting, archery, American food.|Đỗ Xuân Hợp, Bình Trưng|100–500
+shop|Trần Quang Diệu Street|Local brands, mostly womenswear.|Trần Quang Diệu, District 3|
+shop|OH QUAO|Souvenirs.|58/12 Phạm Ngọc Thạch, Xuân Hòa|40–600
+shop|LÔ CÔ ART MARKET|Art fair listed for 11–14/12. Check for the next one.|116 Nguyễn Du, Bến Thành|
+drink|Lạc Coffee|Low stools and bread dipped in condensed milk.|208/1 Nam Kỳ Khởi Nghĩa, Xuân Hòa|25–50
+eat|Chè Mâm Khánh Vy|A tray of 16 sweet soups to share.|032 Lô H Chung cư Ngô Gia Tự, District 10|8–142
+eat|Bánh mì chảo A Bếp|Beef, egg, pâté and cheese skillet.|025 Lô K Chung cư Ngô Gia Tự, District 10|28–58
+drink|Pasteur Street Brewing Co.|Craft beer with Vietnamese ingredients.|144/3 Pasteur, District 1|90–150
+eat|NGÀY CỦA PHỞ 2026|Phở festival. Check dates before going.|Công viên Lê Văn Tám|50–200
+eat|O'Blanc Bakery & Cafe|Food and drinks.|45 Đường số 15, Phú Mỹ Hưng, Tân Mỹ|
+more|Little Cam Saigon||3/13D Võ Văn Tần, Xuân Hòa|
+more|Maison De Artisan||2 Đường Số 17, Nam Viên, Tân Mỹ|`.split("\n").map(r=>{const[c,n,d,a,v,t]=r.split("|");return[c,n,d,n+", "+a,a,v,t]});
+const dup=["War Remnants Museum","Independence Palace","Central Post Office"];
+const all=places.filter(p=>!dup.includes(p[1])).concat(sheet);
+const maps="https://www.google.com/maps/";
+const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
+let cat="all";
+const groups={see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",event:"Events",try:"Must-try dishes and drinks",other:"Other places"};
+const over={};
+[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]],["event",["NGÀY CỦA PHỞ 2026","LÔ CÔ ART MARKET"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
+const group=p=>over[p[1]]||p[6]||((p[0]==="eat"||p[0]==="drink")&&!p[4]?"try":{see:"see",eat:"food",drink:"coffee",shop:"shop",more:"other"}[p[0]]);
+const order=Object.keys(groups);
+function draw(){
+const q=plain(document.getElementById("q").value.trim());
+const rows=all.filter(p=>(cat==="all"||group(p)===cat)&&plain([p[1],p[2],p[3],groups[group(p)]].join(" ")).includes(q)).sort((x,y)=>order.indexOf(group(x))-order.indexOf(group(y)));
+document.getElementById("list").innerHTML=rows.map((p,i)=>{const[c,n,d,m,a,v]=p,k=group(p),head=i&&group(rows[i-1])===k?"":`<h2 class="group">${groups[k]}</h2>`;
+const query=encodeURIComponent(m+" Ho Chi Minh City");
+const link=(href,text,cls="")=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
+return head+`<article><h2>${n}</h2><p>${d}${a?`<br><small>${a}${v?"<br>"+(v==="Free"?v:v+(v.includes("way")?"":"")+" (thousand VND)"):""}</small>`:""}</p><div class="links">`+(c==="see"||a
+?link(maps+"dir/?api=1&destination="+query,"Get directions","go")+link(maps+"search/?api=1&query="+query,"View on map")
+:link(maps+"search/?api=1&query="+query,"Find places on Google Maps","go"))+`</div></article>`}).join("");
+document.getElementById("none").hidden=rows.length>0;
+}
+document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll("button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+document.getElementById("q").oninput=draw;
+draw();
+</script>
+</body>
+</html>
