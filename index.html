@@ -185,7 +185,7 @@ const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,
 let cat="all";
 const groups={see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",event:"Events",try:"Must-try dishes and drinks",other:"Other places"};
 const over={};
-[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]],["event",["NGÀY CỦA PHỞ 2026","LÔ CÔ ART MARKET"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
+[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]],["event",["NGÀY CỦA PHỞ 2026 (Currently Closed)","LÔ CÔ ART MARKET (Currently Closed)"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
 const group=p=>over[p[1]]||p[6]||((p[0]==="eat"||p[0]==="drink")&&!p[4]?"try":{see:"see",eat:"food",drink:"coffee",shop:"shop",more:"other"}[p[0]]);
 const order=Object.keys(groups);
 function draw(){
