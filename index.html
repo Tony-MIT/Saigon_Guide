@@ -169,12 +169,12 @@ see|Infinity Racing|Karting.|161 Võ Nguyên Giáp, An Khánh|250–400
 see|TGC Speedway|Karting, archery, American food.|Đỗ Xuân Hợp, Bình Trưng|100–500
 shop|Trần Quang Diệu Street|Local brands, mostly womenswear.|Trần Quang Diệu, District 3|
 shop|OH QUAO|Souvenirs.|58/12 Phạm Ngọc Thạch, Xuân Hòa|40–600
-shop|LÔ CÔ ART MARKET|Art fair listed for 11–14/12. Check for the next one.|116 Nguyễn Du, Bến Thành|
+shop|LÔ CÔ ART MARKET|Art fair listed for 11–14/12. Check for the next one (Currently Closed).|116 Nguyễn Du, Bến Thành|
 drink|Lạc Coffee|Low stools and bread dipped in condensed milk.|208/1 Nam Kỳ Khởi Nghĩa, Xuân Hòa|25–50
 eat|Chè Mâm Khánh Vy|A tray of 16 sweet soups to share.|032 Lô H Chung cư Ngô Gia Tự, District 10|8–142
 eat|Bánh mì chảo A Bếp|Beef, egg, pâté and cheese skillet.|025 Lô K Chung cư Ngô Gia Tự, District 10|28–58
 drink|Pasteur Street Brewing Co.|Craft beer with Vietnamese ingredients.|144/3 Pasteur, District 1|90–150
-eat|NGÀY CỦA PHỞ 2026|Phở festival. Check dates before going.|Công viên Lê Văn Tám|50–200
+eat|NGÀY CỦA PHỞ 2026|Phở festival. Check dates before going (Currently Closed).|Công viên Lê Văn Tám|50–200
 eat|O'Blanc Bakery & Cafe|Food and drinks.|45 Đường số 15, Phú Mỹ Hưng, Tân Mỹ|
 more|Little Cam Saigon||3/13D Võ Văn Tần, Xuân Hòa|
 more|Maison De Artisan||2 Đường Số 17, Nam Viên, Tân Mỹ|`.split("\n").map(r=>{const[c,n,d,a,v,t]=r.split("|");return[c,n,d,n+", "+a,a,v,t]});
@@ -185,7 +185,7 @@ const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,
 let cat="all";
 const groups={see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",event:"Events",try:"Must-try dishes and drinks",other:"Other places"};
 const over={};
-[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]],["event",["NGÀY CỦA PHỞ 2026 (Currently Closed)","LÔ CÔ ART MARKET (Currently Closed)"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
+[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]],["event",["NGÀY CỦA PHỞ 2026","LÔ CÔ ART MARKET"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
 const group=p=>over[p[1]]||p[6]||((p[0]==="eat"||p[0]==="drink")&&!p[4]?"try":{see:"see",eat:"food",drink:"coffee",shop:"shop",more:"other"}[p[0]]);
 const order=Object.keys(groups);
 function draw(){
