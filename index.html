@@ -16,8 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam P
 header{background:var(--hero);color:var(--heroink)}
 .wrap{max-width:62rem;margin:auto;padding:1.25rem}
 h1{font-size:clamp(2.2rem,8vw,4.2rem);line-height:1.08;font-weight:800;margin:1.5rem 0 .5rem;max-width:14ch}
-.arches{display:flex;gap:.6rem;height:4rem;overflow:hidden;margin-top:1.5rem}
-.arches i{flex:0 0 2.6rem;background:#1d5c48;border-radius:2rem 2rem 0 0;border:4px solid #fbfaf4;border-bottom:0}
+.skyline{display:block;width:100%;height:auto;margin-top:1rem}
 .tools{display:flex;flex-wrap:wrap;gap:.5rem}
 button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:2rem;padding:.45rem 1rem}
 button{cursor:pointer}
@@ -40,7 +39,22 @@ dt{font-weight:600}dd{margin:0}
 <header><div class="wrap">
 <h1>Saigon, on foot and by the bowl</h1>
 <p>Where to go, what to eat and what to drink in Ho Chi Minh City.</p>
-<div class="arches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<svg class="skyline" viewBox="0 0 900 230" role="img" aria-label="Illustration of Notre-Dame Cathedral, Ben Thanh Market and Landmark 81">
+<circle cx="585" cy="65" r="34" fill="#fbfaf4" opacity=".75"/>
+<g fill="#b5533c"><path d="M75 220V85h45v135zM180 220V85h45v135zM120 220V130l30-28 30 28v90z"/></g>
+<g fill="#14332b"><path d="M75 85L97.5 20 120 85zM180 85l22.5-65L225 85z"/><circle cx="150" cy="140" r="13"/><path d="M138 220v-28a12 12 0 0124 0v28zM89 125v-18a8.5 8.5 0 0117 0v18zM194 125v-18a8.5 8.5 0 0117 0v18z"/></g>
+<path d="M270 165h320v55H270z" fill="#fbfaf4"/>
+<path d="M255 168l28-30h294l28 30z" fill="#b5533c"/>
+<path d="M392 220V88h76v132z" fill="#fbfaf4" stroke="#14332b" stroke-width="3"/>
+<path d="M380 90l50-45 50 45z" fill="#b5533c"/>
+<circle cx="430" cy="120" r="21" fill="#fff" stroke="#14332b" stroke-width="4"/>
+<path d="M430 106v14l11 6" fill="none" stroke="#14332b" stroke-width="3"/>
+<path fill="#1d5c48" d="M408 220v-45a22 22 0 0144 0v45zM290 220v-25a14 14 0 0128 0v25zM338 220v-25a14 14 0 0128 0v25zM494 220v-25a14 14 0 0128 0v25zM542 220v-25a14 14 0 0128 0v25z"/>
+<g fill="#1d5c48"><path d="M665 220V140h24v80zM691 220V105h24v115zM717 220V72h24v148zM743 220V35h28v185zM773 220V60h24v160zM799 220V98h24v122zM825 220V132h24v88z"/><path d="M754 35l3-33 3 33z"/></g>
+<path d="M703 115v105M729 82v138M757 45v175M785 70v150M811 108v112" stroke="#fbfaf4" stroke-width="3" stroke-dasharray="5 7"/>
+<g fill="#2f7a55"><circle cx="45" cy="198" r="22"/><circle cx="250" cy="200" r="19"/><circle cx="630" cy="196" r="23"/><circle cx="875" cy="200" r="20"/></g>
+<path d="M0 220h900v10H0z" fill="#14332b"/>
+</svg>
 </div></header>
 <main class="wrap">
 <div class="tools">
