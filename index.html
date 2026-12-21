@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saigon, on foot and by the bowl</title>
-<meta name="claude:search" content="A visitor's guide to Ho Chi Minh City (Saigon) for international tourists, covering sights, local food and drinks. Convert prices from Vietnamese dong to other currencies. Search or filter the cards, then open Google Maps to find or get directions to each one. A mustard-yellow and shutter-green city guide.">
+<meta name="claude:search" content="A visitor's guide to Ho Chi Minh City (Saigon) for international tourists, covering sights, local food and drinks. A multi-page guide with emergency numbers, history, places, food, drinks, culture and travel tips. Convert prices from Vietnamese dong to other currencies. Search or filter the cards, then open Google Maps to find or get directions to each one. A mustard-yellow and shutter-green city guide.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbfaf4;--ink:#14332b;--card:#fff;--line:#d9ddd0;--hero:#f0b52e;--heroink:#14332b;--btn:#1d5c48;--btnink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -23,7 +23,7 @@ button{cursor:pointer}
 button[aria-pressed="true"]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
 input{flex:1 1 12rem}
 :focus-visible{outline:3px solid var(--hero);outline-offset:2px}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:1rem;margin-top:1.25rem}
 article{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem;display:flex;flex-direction:column}
 h2{font-size:1.2rem;margin:0 0 .35rem}
 h2.group{grid-column:1/-1;font-size:1.6rem;margin:1.25rem 0 0}
@@ -44,11 +44,74 @@ dt{font-weight:600}dd{margin:0}
 #opts li[aria-selected="true"],#opts li:hover{background:var(--btn);color:var(--btnink)}
 #opts .none{cursor:default;opacity:.7}
 .out{font-size:1.3rem;margin:1rem 0 .25rem}
+.sec{font-size:1.6rem;margin:2.5rem 0 .5rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:.8rem 1.1rem;margin:.6rem 0}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem}
+details ul,main ol{padding-left:1.2rem}
+details li,main li{margin:.35rem 0}
+a.go{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.2rem 0}
+nav a{text-decoration:none;padding:.35rem .85rem;border-radius:2rem;border:2px solid transparent}
+nav a:hover{border-color:var(--heroink)}
+nav a[aria-current]{background:var(--heroink);color:var(--hero)}
+.ptitle{font-size:clamp(1.8rem,6vw,2.6rem);margin:.5rem 0 .25rem}
+.lead{font-size:1.05rem;max-width:42rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin-top:1rem}
+.tiles a{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem;text-decoration:none;display:flex;flex-direction:column;gap:.25rem;font-weight:400}
+.tiles a b{font-size:1.2rem}
+.tiles a:hover{border-color:var(--btn)}
+.tools{margin-top:1rem}
+.hm{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem;align-items:start;margin-top:.5rem}
+@media(max-width:48rem){.hm{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:48.01rem){.hp{position:sticky;top:1rem}}
+.hm svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:.8rem}
+.land{fill:var(--land)}.water{fill:var(--water)}.park{fill:var(--park)}
+.st{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.lbl{font-size:16px;fill:var(--ink);opacity:.6}
+.pin{cursor:pointer;outline:none}
+.pin .m{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.pin:hover .m,.pin.sel .m,.pin:focus-visible .m{transform:scale(1.25)}
+.pin circle{fill:var(--card);stroke:var(--btn);stroke-width:3}
+.pin.sel circle{fill:var(--hero)}
+.pin:focus-visible circle{stroke-width:6}
+.em{font-size:22px}
+.tip{opacity:0;pointer-events:none;font-size:20px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.pin:hover .tip,.pin:focus-visible .tip,.pin.sel .tip{opacity:1}
+.hp article{margin:0}
+.far{margin-top:1rem}
+.far button{margin:.2rem .3rem .2rem 0}
+:root{--land:#f3efe0;--water:#bcd9e2;--park:#cfe3c4}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--land:#17302a;--water:#1f4552;--park:#24553f}}
+:root[data-theme="dark"]{--land:#17302a;--water:#1f4552;--park:#24553f}
+.blk{fill:var(--block)}.tree{fill:var(--tree)}.w1{stop-color:var(--water)}.w2{stop-color:var(--water2)}
+.bank{fill:none;stroke:var(--bank);stroke-width:3}
+.rc{fill:none;stroke:var(--roadc);stroke-linecap:round;stroke-linejoin:round}
+.ri{fill:none;stroke:var(--road);stroke-linecap:round;stroke-linejoin:round}
+.rip{fill:none;stroke:var(--bank);stroke-width:2;opacity:.6}
+.boat{fill:var(--ink);opacity:.35}.bld{fill:var(--btn)}
+.rl{font-size:12px;font-weight:600;fill:var(--ink);opacity:.8;text-anchor:middle;paint-order:stroke;stroke:var(--road);stroke-width:4px}
+.cmp{fill:var(--card);stroke:var(--line);stroke-width:2}.needle{fill:var(--ink)}
+.sc{fill:none;stroke:var(--ink);stroke-width:2;opacity:.7}
+.ov{pointer-events:none}
+.pin circle{filter:url(#sh)}
+:root{--water2:#a6cbd8;--bank:#8fb6c4;--block:#e8e1ca;--road:#fff;--roadc:#d4ccb2;--tree:#a9c997}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--water2:#17363f;--bank:#2c6070;--block:#1d3b33;--road:#2f4c43;--roadc:#0f211c;--tree:#2f6b4c}}
+:root[data-theme="dark"]{--water2:#17363f;--bank:#2c6070;--block:#1d3b33;--road:#2f4c43;--roadc:#0f211c;--tree:#2f6b4c}
+nav a.sosl{background:#b3261e;color:#fff}
+nav a.sosl[aria-current]{background:#b3261e;color:#fff;outline:2px solid var(--heroink);outline-offset:2px}
+.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.8rem;margin:1rem 0}
+.sos a{background:#b3261e;color:#fff;border-radius:.8rem;padding:1rem;text-decoration:none;display:flex;flex-direction:column;align-items:center;text-align:center;font-weight:400}
+.sos b{font-size:2.2rem;line-height:1.1}
+.sosbar{background:var(--card);border:1px solid var(--line);border-left:6px solid #b3261e;border-radius:.6rem;padding:.7rem 1rem;margin-top:1.25rem}
+.rm{width:100%;height:16rem;border:0;border-radius:.8rem;margin-top:.8rem}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>Saigon, on foot and by the bowl</h1>
+<nav id="nav" aria-label="Main menu">
+<a href="#home">Home</a><a href="#history">History</a><a href="#places">Places</a><a href="#food">Food</a><a href="#drinks">Drinks</a><a href="#culture">Culture</a><a href="#tips">Tips and money</a><a href="#emergency" class="sosl">Emergency</a>
+</nav>
+<div id="hero"><h1>Saigon, on foot and by the bowl</h1>
 <p>Where to go, what to eat and what to drink in Ho Chi Minh City.</p>
 <svg class="skyline" viewBox="0 0 900 230" role="img" aria-label="Illustration of Notre-Dame Cathedral, Ben Thanh Market and Landmark 81">
 <circle cx="585" cy="65" r="34" fill="#fbfaf4" opacity=".75"/>
@@ -65,9 +128,91 @@ dt{font-weight:600}dd{margin:0}
 <path d="M703 115v105M729 82v138M757 45v175M785 70v150M811 108v112" stroke="#fbfaf4" stroke-width="3" stroke-dasharray="5 7"/>
 <g fill="#2f7a55"><circle cx="45" cy="198" r="22"/><circle cx="250" cy="200" r="19"/><circle cx="630" cy="196" r="23"/><circle cx="875" cy="200" r="20"/></g>
 <path d="M0 220h900v10H0z" fill="#14332b"/>
-</svg>
+</svg></div>
 </div></header>
 <main class="wrap">
+<section class="page" id="p-home">
+<p class="lead">Your guide to Ho Chi Minh City, also called Saigon. Pick a topic to start.</p>
+<div class="tiles">
+<a href="#history"><b>History</b><span>Palaces, pagodas, museums and a one-day walking plan.</span></a>
+<a href="#places"><b>Places</b><span>Attractions, activities and shopping.</span></a>
+<a href="#food"><b>Food</b><span>Local dishes, vegetarian, halal and desserts.</span></a>
+<a href="#drinks"><b>Drinks</b><span>Coffee, tea, craft beer and bars.</span></a>
+<a href="#culture"><b>Culture</b><span>Etiquette, festivals and useful Vietnamese.</span></a>
+<a href="#tips"><b>Tips and money</b><span>Price converter, transport, safety and emergency numbers.</span></a>
+</div>
+<p class="sosbar"><b>In an emergency:</b> <a href="tel:113">113 Police</a> · <a href="tel:114">114 Fire</a> · <a href="tel:115">115 Ambulance</a> · <a href="#emergency">More help</a></p>
+</section>
+<section class="page" id="p-history" hidden>
+<h2 class="ptitle">History and heritage</h2>
+<p class="lead">From a Khmer settlement to French boulevards and a modern metropolis.</p>
+<h2 class="sec">Historic places map</h2>
+<div id="histmap"></div>
+<details open><summary>Saigon through time</summary>
+<dl>
+<dt>Before 1600s</dt><dd>A Khmer fishing and trading settlement called Prey Nokor stood here.</dd>
+<dt>1600s</dt><dd>Vietnamese settlers moved south. In 1698 the area was organised under the name Gia Định.</dd>
+<dt>1859</dt><dd>French forces captured Saigon and built the boulevards, Post Office and cathedral you can still see.</dd>
+<dt>1954–1975</dt><dd>After Vietnam was divided in 1954, Saigon was the capital of South Vietnam.</dd>
+<dt>30 April 1975</dt><dd>Saigon fell, the war ended and the country was reunified.</dd>
+<dt>1976</dt><dd>The city was renamed Ho Chi Minh City. Many locals still say Sài Gòn.</dd>
+<dt>1986</dt><dd>The Đổi Mới reforms opened the economy and the city began to grow fast.</dd>
+<dt>2024</dt><dd>Metro Line 1, the city’s first metro line, opened to passengers.</dd>
+</dl></details>
+<h2 class="sec">Old Saigon in a day</h2>
+<ol>
+<li><b>Morning:</b> Start at Ben Thanh Market, then walk to the Saigon Opera House and City Hall.</li>
+<li><b>Midday:</b> See the Central Post Office and Notre-Dame Cathedral, then have lunch nearby.</li>
+<li><b>Afternoon:</b> Independence Palace, then the War Remnants Museum.</li>
+<li><b>Evening:</b> Coffee or street food, then a stroll on Nguyễn Huệ Walking Street.</li>
+</ol>
+<p><a class="go" id="route" target="_blank" rel="noopener">Open the walking route in Google Maps</a></p>
+
+</section>
+<section class="page" id="p-places" hidden>
+<h2 class="ptitle">Places to visit</h2>
+<p class="lead">Sights, activities and shopping across the city.</p>
+<div id="pg-places"></div>
+</section>
+<section class="page" id="p-food" hidden>
+<h2 class="ptitle">Food</h2>
+<p class="lead">Local dishes and where to find them, including vegetarian and halal options.</p>
+<div id="pg-food"></div>
+</section>
+<section class="page" id="p-drinks" hidden>
+<h2 class="ptitle">Drinks</h2>
+<p class="lead">Coffee, tea, craft beer and bars.</p>
+<div id="pg-drinks"></div>
+</section>
+<section class="page" id="p-culture" hidden>
+<h2 class="ptitle">Culture and etiquette</h2>
+<p class="lead">A few habits that make visiting smoother.</p>
+<details open><summary>Culture and etiquette</summary><ul>
+<li><b>Temples:</b> cover your shoulders and knees, remove shoes where signs ask, and keep your voice low.</li>
+<li><b>Bargaining:</b> normal in markets, but not in shops with price tags or in restaurants. Stay friendly.</li>
+<li><b>Crossing the street:</b> walk slowly and steadily. Do not stop or run, and motorbikes will steer around you.</li>
+<li><b>Giving and receiving:</b> use both hands, or your right hand with your left touching your arm.</li>
+<li><b>Manners:</b> do not touch people’s heads or point with your feet, and take off your shoes when entering a home.</li>
+<li><b>Everyday life:</b> café culture, motorbikes everywhere, and the áo dài, the traditional long dress worn at Tết and by many students. Southern folk music, đờn ca tài tử, is recognised by UNESCO.</li>
+</ul></details>
+<details open><summary>Festivals</summary><ul>
+<li><b>Tết (Lunar New Year):</b> the biggest holiday. Many shops and restaurants close for several days, while the city fills with flowers.</li>
+<li><b>Mid-Autumn Festival:</b> lanterns, lion dances and mooncakes, especially for children.</li>
+<li>Dates change every year, so check before you travel.</li>
+</ul></details>
+<h2 class="sec">Useful Vietnamese</h2>
+<dl>
+<dt lang="vi">Xin chào</dt><dd>Hello</dd>
+<dt lang="vi">Cảm ơn</dt><dd>Thank you</dd>
+<dt lang="vi">Bao nhiêu tiền?</dt><dd>How much is it?</dd>
+<dt lang="vi">Không cay</dt><dd>Not spicy</dd>
+<dt lang="vi">Tính tiền</dt><dd>The bill, please</dd>
+</dl>
+
+</section>
+<section class="page" id="p-tips" hidden>
+<h2 class="ptitle">Tips and money</h2>
+<p class="lead">Convert prices and plan your day.</p>
 <section class="fx" aria-labelledby="fxh">
 <h2 id="fxh">Price converter</h2>
 <div class="fxrow">
@@ -77,32 +222,38 @@ dt{font-weight:600}dd{margin:0}
 <p class="out" id="out" aria-live="polite"></p>
 <p id="fxnote"></p>
 </section>
-<div class="tools">
-<button data-c="all" aria-pressed="true">All</button>
-<button data-c="see" aria-pressed="false">Attractions</button>
-<button data-c="fun" aria-pressed="false">Activities</button>
-<button data-c="food" aria-pressed="false">Local food</button>
-<button data-c="coffee" aria-pressed="false">Coffee & tea</button>
-<button data-c="dessert" aria-pressed="false">Desserts</button>
-<button data-c="bar" aria-pressed="false">Bars</button>
-<button data-c="try" aria-pressed="false">Must-try dishes</button>
-<button data-c="other" aria-pressed="false">Other</button>
-<button data-c="shop" aria-pressed="false">Shop</button>
-<button data-c="veg" aria-pressed="false">Vegetarian</button>
-<button data-c="halal" aria-pressed="false">Halal</button>
-<input id="q" type="search" placeholder="Search, for example market or coffee" aria-label="Search the guide">
-</div>
-<div id="list"></div>
-<p id="none" hidden>Nothing matches. Try a shorter word or choose All.</p>
-<h2 style="margin-top:2.5rem">Useful Vietnamese</h2>
-<dl>
-<dt lang="vi">Xin chào</dt><dd>Hello</dd>
-<dt lang="vi">Cảm ơn</dt><dd>Thank you</dd>
-<dt lang="vi">Bao nhiêu tiền?</dt><dd>How much is it?</dd>
-<dt lang="vi">Không cay</dt><dd>Not spicy</dd>
-<dt lang="vi">Tính tiền</dt><dd>The bill, please</dd>
-</dl>
+<details open><summary>Getting around and staying safe</summary><ul>
+<li><b>Transport:</b> Grab cars and bikes show the price first. Metro Line 1 runs from Bến Thành to Suối Tiên. Check Google Maps for current times and bus routes.</li>
+<li><b>Taxis:</b> choose well-known brands such as Vinasun or Mai Linh, and make sure the meter is on.</li>
+<li><b>Phones and bags:</b> keep them on the side away from the road, because thieves sometimes grab them from passing motorbikes.</li>
+<li><b>Money:</b> ATMs are common, but small vendors prefer cash.</li>
+<li><b>Best time to visit:</b> the dry season, roughly December to April. May to November has short, heavy afternoon showers.</li>
+<li><b>Emergency numbers:</b> police 113, fire 114, ambulance 115. See the <a href="#emergency">Emergency page</a>.</li>
+</ul></details>
 <p>Check opening hours and ticket prices on Google Maps before you go.</p>
+</section>
+<section class="page" id="p-emergency" hidden>
+<h2 class="ptitle">Emergency contacts</h2>
+<p class="lead">Calls to these numbers are free, and tapping a number on a phone starts the call. Operators mostly speak Vietnamese, so ask someone nearby to help if you can.</p>
+<div class="sos">
+<a href="tel:113"><b>113</b><span>Police</span></a>
+<a href="tel:114"><b>114</b><span>Fire and rescue</span></a>
+<a href="tel:115"><b>115</b><span>Ambulance</span></a>
+<a href="tel:1087"><b>1087</b><span>Tourist hotline, free, 24/7</span></a>
+</div>
+<details open><summary>What to do</summary><ul>
+<li>Stay calm and say where you are. Open Google Maps, share your location, or show the address to a local who can speak for you.</li>
+<li>Ask hotel staff, your Grab driver or a nearby shopkeeper to make the call. A Vietnamese speaker saves valuable minutes.</li>
+<li>For a crime or an accident with injuries, call 113 for the police and 115 for an ambulance.</li>
+<li>112 is the national search and rescue line, used for disasters, floods and missing people.</li>
+<li>The tourist hotline 1087 gives information and guidance if you run into problems, such as a dispute with a taxi.</li>
+<li>If your passport is lost or stolen, report it to the local police, then contact your embassy or consulate.</li>
+<li>Emergency medical care is not free for foreign visitors, so travel insurance that covers medical costs is a good idea.</li>
+</ul></details>
+<h2 class="sec">Find help on the map</h2>
+<p class="links"><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=hospital%20near%20me" target="_blank" rel="noopener">Hospitals</a><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=pharmacy%20near%20me" target="_blank" rel="noopener">Pharmacies</a><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=police%20station%20near%20me" target="_blank" rel="noopener">Police stations</a><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=embassy%20consulate%20Ho%20Chi%20Minh%20City" target="_blank" rel="noopener">Embassies and consulates</a></p>
+<p>Save these numbers on your phone before you go out. Calling Vietnam from abroad, the country code is +84.</p>
+</section>
 </main>
 <script>
 // [category, name, description, Google Maps query]
@@ -126,7 +277,15 @@ const places=[
 ["drink","Coconut water","A chilled young coconut, good on a hot afternoon.","fresh coconut drink"]
 ];
 // [category, name, note, address, price in thousand VND, diet]
-const sheet=`eat|Hồ Thị Kỷ Night Food Street|Street food behind the flower market: bò lá lốt, skewers. Near HCMUT Campus 1.|Hẻm 52 Hồ Thị Kỷ, District 10|25–70
+const sheet=`history|Bến Nhà Rồng (Dragon House Wharf)|The river port where Hồ Chí Minh left Vietnam in 1911. Now a museum about his life.||
+history|Ho Chi Minh City Museum|A French colonial mansion from the 1880s with exhibits on the city’s history.|65 Lý Tự Trọng, District 1|
+history|Museum of Vietnamese History|Artefacts from Vietnam’s ancient cultures, inside the Botanical Garden.||
+history|Saigon Opera House|A French colonial theatre from 1897. Check the programme for a show.|7 Công Trường Lam Sơn, District 1|
+history|Ho Chi Minh City Hall|A French-era landmark, best admired from the outside. Entry inside is usually not possible.|86 Lê Thánh Tôn, District 1|
+history|Giác Lâm Pagoda|One of the city’s oldest pagodas, founded in the 1700s, with a quiet garden.||
+history|Mariamman Hindu Temple|A small colourful temple built by Tamil traders and visited by many locals.|45 Trương Định, District 1|
+history|Saigon Central Mosque|A mosque for the city’s Muslim community, close to many halal restaurants.|66 Đông Du, District 1|
+eat|Hồ Thị Kỷ Night Food Street|Street food behind the flower market: bò lá lốt, skewers. Near HCMUT Campus 1.|Hẻm 52 Hồ Thị Kỷ, District 10|25–70
 eat|Cơm Tấm Ba Ghiền|Broken rice with a huge grilled pork chop.|84 Đặng Văn Ngữ, Phú Nhuận|65–110
 eat|Bánh Mì Hòa Mã|Sizzling skillet of eggs, cold cuts and pâté with baguette.|53 Cao Thắng, District 3|50–75
 eat|Bánh Mì Bảy Hổ|Street cart with homemade pâté and roast pork.|19 Huỳnh Khương Ninh, District 1|25–35
@@ -200,25 +359,57 @@ const all=places.filter(p=>!dup.includes(p[1])).concat(sheet);
 const maps="https://www.google.com/maps/";
 const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
 let cat="all";
-const groups={see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",try:"Must-try dishes and drinks",other:"Other places"};
+const groups={history:"History and heritage",see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",try:"Must-try dishes and drinks",other:"Other places"};
 const over={};
-[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
-const group=p=>over[p[1]]||p[6]||((p[0]==="eat"||p[0]==="drink")&&!p[4]?"try":{see:"see",eat:"food",drink:"coffee",shop:"shop",more:"other"}[p[0]]);
+[["history",["War Remnants Museum","Independence Palace","Saigon Central Post Office & Book Street","Notre-Dame Cathedral","Jade Emperor Pagoda","Cu Chi Tunnels","Chợ Lớn & Thiên Hậu Pagoda"]],["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
+const group=p=>over[p[1]]||p[6]||((p[0]==="eat"||p[0]==="drink")&&!p[4]?"try":{history:"history",see:"see",eat:"food",drink:"coffee",shop:"shop",more:"other"}[p[0]]);
 const order=Object.keys(groups);
-function draw(){
-const q=plain(document.getElementById("q").value.trim());
-const rows=all.filter(p=>(cat==="all"||group(p)===cat)&&plain([p[1],p[2],p[3],groups[group(p)]].join(" ")).includes(q)).sort((x,y)=>order.indexOf(group(x))-order.indexOf(group(y)));
-document.getElementById("list").innerHTML=rows.map((p,i)=>{const[c,n,d,m,a,v]=p,k=group(p),head=i&&group(rows[i-1])===k?"":`<h2 class="group">${groups[k]}</h2>`;
-const query=encodeURIComponent(m+" Ho Chi Minh City");
+const pages={places:["see","fun","shop","other"],food:["food","veg","halal","try","dessert"],drinks:["coffee","bar"]};
+const short={history:"History",see:"Attractions",fun:"Activities",shop:"Shopping",other:"Other",food:"Local food",veg:"Vegetarian",halal:"Halal",try:"Must-try dishes",dessert:"Desserts",coffee:"Coffee and tea",bar:"Bars"};
+const filt={};
+function card(p){const[c,n,d,m,a,v]=p;const query=encodeURIComponent(m+" Ho Chi Minh City");
 const link=(href,text,cls="")=>`<a class="${cls}" href="${href}" target="_blank" rel="noopener">${text}</a>`;
-return head+`<article><h2>${n}</h2><p>${d}${a?`<br><small>${a}${v?"<br>"+(v==="Free"?v:v+(v.includes("way")?"":"")+" (thousand VND)"):""}</small>`:""}</p><div class="links">`+(c==="see"||a
+return `<article><h2>${n}</h2><p>${d}${a?`<br><small>${a}${v?"<br>"+(v==="Free"?v:v+" (thousand VND)"):""}</small>`:""}</p><div class="links">`+(c==="see"||c==="history"||a
 ?link(maps+"dir/?api=1&destination="+query,"Get directions","go")+link(maps+"search/?api=1&query="+query,"View on map")
-:link(maps+"search/?api=1&query="+query,"Find places on Google Maps","go"))+`</div></article>`}).join("");
-document.getElementById("none").hidden=rows.length>0;
-}
-document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll("button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
-document.getElementById("q").oninput=draw;
-draw();
+:link(maps+"search/?api=1&query="+query,"Find places on Google Maps","go"))+`</div></article>`}
+function drawPage(name){
+const box=document.getElementById("pg-"+name),keys=pages[name],f=filt[name]||"all";
+const q=plain(box.querySelector("input").value.trim());
+const rows=all.filter(p=>keys.includes(group(p))&&(f==="all"||group(p)===f)&&plain([p[1],p[2],p[3],groups[group(p)]].join(" ")).includes(q)).sort((x,y)=>order.indexOf(group(x))-order.indexOf(group(y)));
+box.querySelector(".list").innerHTML=rows.map((p,i)=>(i&&group(rows[i-1])===group(p)?"":keys.length>1?`<h2 class="group">${groups[group(p)]}</h2>`:"")+card(p)).join("");
+box.querySelector(".none").hidden=rows.length>0}
+Object.keys(pages).forEach(name=>{
+const box=document.getElementById("pg-"+name),keys=pages[name];
+box.innerHTML=`<div class="tools">${keys.length>1?`<button data-f="all" aria-pressed="true">All</button>`+keys.map(k=>`<button data-f="${k}" aria-pressed="false">${short[k]}</button>`).join(""):""}<input type="search" placeholder="Search this page" aria-label="Search this page"></div><div class="list"></div><p class="none" hidden>Nothing matches. Try a shorter word or choose All.</p>`;
+box.querySelectorAll("button").forEach(b=>b.onclick=()=>{filt[name]=b.dataset.f;box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawPage(name)});
+box.querySelector("input").oninput=()=>drawPage(name);
+drawPage(name)});
+const spots=[["war remnants",143,288,"🏛️","War Remnants Museum"],["independence",219,346,"🏛️","Independence Palace"],["post office",324,292,"📮","Central Post Office"],["notre-dame",294,274,"⛪","Notre-Dame Cathedral"],["jade emperor",288,55,"🏮","Jade Emperor Pagoda"],["city museum",300,375,"🏛️","City Museum"],["opera",400,352,"🎭","Opera House"],["city hall",346,342,"🏛️","City Hall"],["nha rong",475,563,"⚓","Dragon House Wharf"],["vietnamese history",445,99,"🏺","Museum of Vietnamese History"],["mariamman",268,416,"🛕","Mariamman Temple"],["mosque",413,404,"🕌","Central Mosque"]];
+function histMap(){
+const root=document.getElementById("histmap"),hist=all.filter(p=>group(p)==="history");
+const at=p=>spots.find(t=>plain(p[1]).includes(t[0]));
+const on=hist.filter(at),off=hist.filter(p=>!at(p));
+const pins=on.map((p,i)=>{const t=at(p);return `<g class="pin" tabindex="0" role="button" aria-label="${t[4]}" data-i="${i}" transform="translate(${t[1]} ${t[2]})"><g class="m"><circle r="21"/><text class="em" text-anchor="middle" dy=".36em">${t[3]}</text></g><text class="tip" y="-30" text-anchor="middle">${t[4]}</text></g>`}).join("");
+const rd=[["M346 342L470 424",15],["M346 342L285 455",11],["M300 285L455 150",12],["M40 215L143 288L219 346L285 455",11],["M300 288L400 352Q450 372 502 382",10],["M285 455L370 480L488 518",10],["M561 0C551 110 521 190 511 290S506 430 491 520S484 585 478 600",12]];
+const roads=rd.map(([d,w])=>`<path class="rc" d="${d}" stroke-width="${w+5}"/>`).join("")+rd.map(([d,w])=>`<path class="ri" d="${d}" stroke-width="${w}"/>`).join("");
+root.innerHTML=`<div class="hm"><div><svg viewBox="0 0 600 600" role="group" aria-label="Illustrated map of historic places in central Saigon"><rect id="hbg" class="land" width="600" height="600"/><defs><pattern id="blk" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="16" height="16" rx="3" class="blk"/></pattern><pattern id="tr" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="3" class="tree"/><circle cx="9" cy="9" r="3" class="tree"/></pattern><linearGradient id="wg" x1="0" x2="1"><stop offset="0" class="w1"/><stop offset="1" class="w2"/></linearGradient><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".35"/></filter></defs><g class="ov"><rect width="600" height="600" fill="url(#blk)" opacity=".6"/><rect class="park" x="95" y="372" width="95" height="58" rx="10"/><rect x="95" y="372" width="95" height="58" rx="10" fill="url(#tr)"/><rect class="park" x="395" y="40" width="130" height="110" rx="12"/><rect x="395" y="40" width="130" height="110" rx="12" fill="url(#tr)"/><rect class="park" x="170" y="478" width="62" height="40" rx="8"/><rect x="170" y="478" width="62" height="40" rx="8" fill="url(#tr)"/><path fill="url(#wg)" d="M575 0C565 110 535 190 525 290S520 430 505 520S498 585 492 600L556 600C560 585 552 610 567 520C582 430 577 390 587 290C597 190 620 110 630 0Z"/><path class="bank" d="M575 0C565 110 535 190 525 290S520 430 505 520S498 585 492 600"/><path class="bank" d="M630 0C620 110 597 190 587 290S582 430 567 520S560 585 556 600"/><path class="rip" d="M535 250q6-4 12 0t12 0M560 380q6-4 12 0t12 0M545 470q6-4 12 0t12 0"/><ellipse class="boat" cx="552" cy="205" rx="10" ry="3" transform="rotate(80 552 205)"/><ellipse class="boat" cx="548" cy="330" rx="8" ry="2.5" transform="rotate(84 548 330)"/>${roads}<circle cx="285" cy="455" r="15" class="rc" style="fill:var(--road);stroke-width:3"/><rect x="278" y="448" width="14" height="14" rx="2" class="bld"/><text class="rl" x="285" y="487">Ben Thanh Market</text><text class="rl" transform="translate(456 414) rotate(33)">Nguyễn Huệ</text><text class="rl" transform="translate(316 398) rotate(-62)">Lê Lợi</text><text class="rl" transform="translate(378 218) rotate(-41)">Lê Duẩn</text><text class="lbl" x="100" y="450">Tao Đàn Park</text><text class="lbl" x="400" y="170">Botanical Garden</text><text class="lbl" transform="translate(556 340) rotate(90)">Saigon River</text><g transform="translate(40 48)"><circle r="22" class="cmp"/><path d="M0 -17L6 4L0 0L-6 4Z" class="needle"/><text class="lbl" y="-27" text-anchor="middle">N</text></g><path class="sc" d="M24 574h104M24 568v12M128 568v12"/><text class="lbl" x="24" y="560">500 m</text></g>${pins}</svg><p><small>Illustrated map of central Saigon, not to scale. Hover over a marker to preview it, or click or tap to keep it selected.</small></p></div><div class="hp" id="hpanel" aria-live="polite"><article><h2>Explore the map</h2><p>Pick a marker to see what the place is, then choose Get directions to open Google Maps.</p></article></div></div>${off.length?`<p class="far"><b>Further out:</b> ${off.map((p,i)=>`<button data-o="${i}">${p[1].split(" (")[0]}</button>`).join("")}</p>`:""}`;
+const panel=document.getElementById("hpanel");let locked=false;
+function pick(p,g,keep){root.querySelectorAll(".pin.sel").forEach(x=>x.classList.remove("sel"));if(g)g.classList.add("sel");panel.innerHTML=card(p)+(keep?`<iframe class="rm" loading="lazy" title="Google Map of ${p[1]}" src="https://maps.google.com/maps?q=${encodeURIComponent(p[3]+" Ho Chi Minh City")}&z=16&output=embed"></iframe>`:"");if(keep&&matchMedia("(max-width:48rem)").matches)panel.scrollIntoView({block:"nearest",behavior:"smooth"})}
+root.querySelectorAll(".pin").forEach(g=>{const p=on[+g.dataset.i];
+g.onmouseenter=()=>{if(!locked)pick(p,g,false)};
+g.onfocus=()=>pick(p,g,false);
+g.onclick=()=>{locked=true;pick(p,g,true)};
+g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();locked=true;pick(p,g,true)}}});
+document.getElementById("hbg").onclick=()=>{locked=false;root.querySelectorAll(".pin.sel").forEach(x=>x.classList.remove("sel"))};
+root.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{locked=true;pick(off[+b.dataset.o],null,true)})}
+histMap();
+const names=["home","history","places","food","drinks","culture","tips","emergency"];
+function route(){const h=location.hash.slice(1),n=names.includes(h)?h:"home";
+document.querySelectorAll(".page").forEach(x=>x.hidden=x.id!=="p-"+n);
+document.getElementById("hero").hidden=n!=="home";
+document.querySelectorAll("#nav a").forEach(a=>a.getAttribute("href")==="#"+n?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+window.scrollTo(0,0)}
+addEventListener("hashchange",route);
 // Reference rates: units of each currency per 1 VND (approximate, not live)
 const rates=`USD|US dollar|0.0000383
 EUR|Euro|0.0000358
@@ -291,6 +482,8 @@ amt.onblur=()=>{const n=+amt.value.replace(/\D/g,"");amt.value=n?fmt(n):""};
 function render(){const n=+amt.value.replace(/\D/g,"")||0,v=n*sel[2];
 $("out").innerHTML=`${fmt(n)} VND ≈ <strong>${fmt(v)} ${sel[0]}</strong>`;
 $("fxnote").innerHTML=`<small>1 ${sel[0]} ≈ ${fmt(1/sel[2])} VND. ${live?`Live rate, updated ${live}.`:`Offline estimate: live rates could not be loaded.`} <a href="https://www.google.com/finance/quote/${sel[0]}-VND" target="_blank" rel="noopener">Check today’s rate</a>. Banks and money changers add their own margin. Rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API</a>.</small>`}
+const stops=["Ben Thanh Market","Saigon Opera House","Saigon Central Post Office","Independence Palace","War Remnants Museum"].map(s=>encodeURIComponent(s+", Ho Chi Minh City"));
+$("route").href=maps+"dir/?api=1&travelmode=walking&origin="+stops[0]+"&destination="+stops[4]+"&waypoints="+stops.slice(1,4).join("%7C");
 let live="";
 fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(d=>{
 if(d.result!=="success"||!d.rates||!d.rates.VND)throw new Error("bad data");
@@ -298,6 +491,7 @@ rates.forEach(c=>{if(d.rates[c[0]])c[2]=d.rates[c[0]]/d.rates.VND});
 live=new Date(d.time_last_update_utc).toLocaleDateString("en",{dateStyle:"medium"});
 render()}).catch(()=>{});
 inp.value=lab(sel);render();
+route();
 </script>
 </body>
 </html>
