@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saigon, on foot and by the bowl</title>
-<meta name="claude:search" content="A visitor's guide to Ho Chi Minh City (Saigon) for international tourists, covering sights, local food and drinks. Search or filter the cards, then open Google Maps to find or get directions to each one. A mustard-yellow and shutter-green city guide.">
+<meta name="claude:search" content="A visitor's guide to Ho Chi Minh City (Saigon) for international tourists, covering sights, local food and drinks. Convert prices from Vietnamese dong to other currencies. Search or filter the cards, then open Google Maps to find or get directions to each one. A mustard-yellow and shutter-green city guide.">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fbfaf4;--ink:#14332b;--card:#fff;--line:#d9ddd0;--hero:#f0b52e;--heroink:#14332b;--btn:#1d5c48;--btnink:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -33,6 +33,17 @@ a{color:inherit;font-weight:600}
 a.go{background:var(--btn);color:var(--btnink);text-decoration:none;border-radius:2rem;padding:.4rem 1rem}
 dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.25rem}
 dt{font-weight:600}dd{margin:0}
+.fx{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem;margin:0 0 1.5rem}
+.fx h2{margin-top:0}
+.fxrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem}
+.fx label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+.fx input{width:100%;border-radius:.6rem}
+.combo{position:relative}
+#opts{position:absolute;z-index:5;left:0;right:0;margin:.25rem 0 0;padding:.25rem;list-style:none;max-height:16rem;overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:.6rem}
+#opts li{padding:.45rem .7rem;border-radius:.4rem;cursor:pointer}
+#opts li[aria-selected="true"],#opts li:hover{background:var(--btn);color:var(--btnink)}
+#opts .none{cursor:default;opacity:.7}
+.out{font-size:1.3rem;margin:1rem 0 .25rem}
 </style>
 </head>
 <body>
@@ -57,6 +68,15 @@ dt{font-weight:600}dd{margin:0}
 </svg>
 </div></header>
 <main class="wrap">
+<section class="fx" aria-labelledby="fxh">
+<h2 id="fxh">Price converter</h2>
+<div class="fxrow">
+<div><label for="amt">Amount in VND</label><input id="amt" inputmode="numeric" autocomplete="off" value="100,000"></div>
+<div class="combo"><label for="cur">Convert to</label><input id="cur" role="combobox" aria-expanded="false" aria-controls="opts" aria-autocomplete="list" autocomplete="off" placeholder="Search, for example USD or euro"><ul id="opts" role="listbox" hidden></ul></div>
+</div>
+<p class="out" id="out" aria-live="polite"></p>
+<p id="fxnote"></p>
+</section>
 <div class="tools">
 <button data-c="all" aria-pressed="true">All</button>
 <button data-c="see" aria-pressed="false">Attractions</button>
@@ -65,7 +85,6 @@ dt{font-weight:600}dd{margin:0}
 <button data-c="coffee" aria-pressed="false">Coffee & tea</button>
 <button data-c="dessert" aria-pressed="false">Desserts</button>
 <button data-c="bar" aria-pressed="false">Bars</button>
-<button data-c="event" aria-pressed="false">Events</button>
 <button data-c="try" aria-pressed="false">Must-try dishes</button>
 <button data-c="other" aria-pressed="false">Other</button>
 <button data-c="shop" aria-pressed="false">Shop</button>
@@ -169,12 +188,10 @@ see|Infinity Racing|Karting.|161 Võ Nguyên Giáp, An Khánh|250–400
 see|TGC Speedway|Karting, archery, American food.|Đỗ Xuân Hợp, Bình Trưng|100–500
 shop|Trần Quang Diệu Street|Local brands, mostly womenswear.|Trần Quang Diệu, District 3|
 shop|OH QUAO|Souvenirs.|58/12 Phạm Ngọc Thạch, Xuân Hòa|40–600
-shop|LÔ CÔ ART MARKET|Art fair listed for 11–14/12. Check for the next one.|116 Nguyễn Du, Bến Thành|
 drink|Lạc Coffee|Low stools and bread dipped in condensed milk.|208/1 Nam Kỳ Khởi Nghĩa, Xuân Hòa|25–50
 eat|Chè Mâm Khánh Vy|A tray of 16 sweet soups to share.|032 Lô H Chung cư Ngô Gia Tự, District 10|8–142
 eat|Bánh mì chảo A Bếp|Beef, egg, pâté and cheese skillet.|025 Lô K Chung cư Ngô Gia Tự, District 10|28–58
 drink|Pasteur Street Brewing Co.|Craft beer with Vietnamese ingredients.|144/3 Pasteur, District 1|90–150
-eat|NGÀY CỦA PHỞ 2026|Phở festival. Check dates before going.|Công viên Lê Văn Tám|50–200
 eat|O'Blanc Bakery & Cafe|Food and drinks.|45 Đường số 15, Phú Mỹ Hưng, Tân Mỹ|
 more|Little Cam Saigon||3/13D Võ Văn Tần, Xuân Hòa|
 more|Maison De Artisan||2 Đường Số 17, Nam Viên, Tân Mỹ|`.split("\n").map(r=>{const[c,n,d,a,v,t]=r.split("|");return[c,n,d,n+", "+a,a,v,t]});
@@ -183,9 +200,9 @@ const all=places.filter(p=>!dup.includes(p[1])).concat(sheet);
 const maps="https://www.google.com/maps/";
 const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
 let cat="all";
-const groups={see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",event:"Events",try:"Must-try dishes and drinks",other:"Other places"};
+const groups={see:"Attractions and culture",fun:"Activities",food:"Local food",veg:"Vegetarian",halal:"Halal",coffee:"Coffee and tea",dessert:"Desserts and bakeries",bar:"Bars and craft beer",shop:"Shopping and markets",try:"Must-try dishes and drinks",other:"Other places"};
 const over={};
-[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]],["event",["NGÀY CỦA PHỞ 2026 (CLOSED)","LÔ CÔ ART MARKET (CLOSED)"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
+[["fun",["Landmark 81 Ice Rink","Infinity Racing","TGC Speedway","Tôn Thất Đạm Apartment"]],["dessert",["The Vagabond","Sugar High","Maison Marou","O'Blanc Bakery & Cafe","Chè Mâm Khánh Vy","Chè Hà Ký"]],["bar",["Refined Saigon","Layla - Eatery & Bar","Angels’ Share","Pasteur Street Brewing Co."]],["shop",["Ben Thanh Market"]]].forEach(([k,names])=>names.forEach(n=>over[n]=k));
 const group=p=>over[p[1]]||p[6]||((p[0]==="eat"||p[0]==="drink")&&!p[4]?"try":{see:"see",eat:"food",drink:"coffee",shop:"shop",more:"other"}[p[0]]);
 const order=Object.keys(groups);
 function draw(){
@@ -202,6 +219,85 @@ document.getElementById("none").hidden=rows.length>0;
 document.querySelectorAll("button[data-c]").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll("button[data-c]").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 document.getElementById("q").oninput=draw;
 draw();
+// Reference rates: units of each currency per 1 VND (approximate, not live)
+const rates=`USD|US dollar|0.0000383
+EUR|Euro|0.0000358
+GBP|British pound|0.0000300
+JPY|Japanese yen|0.0061879
+KRW|South Korean won|0.0515647
+CNY|Chinese yuan|0.0002571
+AUD|Australian dollar|0.0000593
+CAD|Canadian dollar|0.0000553
+SGD|Singapore dollar|0.0000499
+THB|Thai baht|0.0013108
+HKD|Hong Kong dollar|0.0003005
+TWD|Taiwan dollar|0.0012719
+INR|Indian rupee|0.0035393
+MYR|Malaysian ringgit|0.0001604
+PHP|Philippine peso|0.0024596
+IDR|Indonesian rupiah|0.7073025
+NZD|New Zealand dollar|0.0000716
+CHF|Swiss franc|0.0000333
+SEK|Swedish krona|0.0004042
+NOK|Norwegian krone|0.0003834
+DKK|Danish krone|0.0002678
+PLN|Polish zloty|0.0001590
+CZK|Czech koruna|0.0008776
+HUF|Hungarian forint|0.0131009
+RON|Romanian leu|0.0001915
+TRY|Turkish lira|0.0019719
+RUB|Russian rouble|0.0031794
+UAH|Ukrainian hryvnia|0.0017351
+AED|UAE dirham|0.0001409
+SAR|Saudi riyal|0.0001439
+QAR|Qatari riyal|0.0001409
+KWD|Kuwaiti dinar|0.0000119
+ILS|Israeli shekel|0.0001272
+EGP|Egyptian pound|0.0020784
+MAD|Moroccan dirham|0.0003964
+ZAR|South African rand|0.0006795
+NGN|Nigerian naira|0.0537059
+KES|Kenyan shilling|0.0050038
+MXN|Mexican peso|0.0007663
+BRL|Brazilian real|0.0002176
+ARS|Argentine peso|0.0621202
+CLP|Chilean peso|0.0388734
+COP|Colombian peso|0.1329821
+PEN|Peruvian sol|0.0001332
+KHR|Cambodian riel|0.1561732
+LAK|Lao kip|0.8684855
+BDT|Bangladeshi taka|0.0047812
+PKR|Pakistani rupee|0.0106115
+LKR|Sri Lankan rupee|0.0127958
+NPR|Nepalese rupee|0.0056519`.split("\n").map(r=>{const[a,b,c]=r.split("|");return[a,b,+c]});
+let sel=rates[0],act=-1;
+const $=id=>document.getElementById(id),inp=$("cur"),ul=$("opts"),amt=$("amt");
+const lab=c=>c[0]+" – "+c[1];
+const fmt=x=>new Intl.NumberFormat("en",{maximumFractionDigits:x>=100?0:x>=1?2:4}).format(x);
+const items=()=>[...ul.querySelectorAll("[role=option]")];
+function show(f){const k=plain(f);const m=rates.filter(c=>!k||plain(c[0]+" "+c[1]).includes(k));ul.innerHTML=m.length?m.map((c,i)=>`<li role="option" id="o${i}" data-i="${rates.indexOf(c)}">${lab(c)}</li>`).join(""):`<li class="none">No currency found</li>`;ul.hidden=false;inp.setAttribute("aria-expanded","true");act=-1;inp.removeAttribute("aria-activedescendant")}
+function hide(){ul.hidden=true;inp.setAttribute("aria-expanded","false");inp.value=lab(sel)}
+function pick(i){sel=rates[i];hide();render();inp.blur()}
+function mark(n){const it=items();if(!it.length)return;act=(n+it.length)%it.length;it.forEach((e,i)=>e.setAttribute("aria-selected",i===act));inp.setAttribute("aria-activedescendant",it[act].id);it[act].scrollIntoView({block:"nearest"})}
+inp.onfocus=()=>{inp.select();show("")};
+inp.onclick=()=>{if(ul.hidden){inp.select();show("")}};
+inp.oninput=()=>show(inp.value);
+inp.onblur=hide;
+inp.onkeydown=e=>{if(e.key==="ArrowDown"){e.preventDefault();if(ul.hidden)show("");mark(act+1)}else if(e.key==="ArrowUp"){e.preventDefault();mark(act-1)}else if(e.key==="Enter"){e.preventDefault();const t=items()[act>=0?act:0];if(t)pick(+t.dataset.i)}else if(e.key==="Escape")hide()};
+ul.onmousedown=e=>e.preventDefault();
+ul.onclick=e=>{const li=e.target.closest("[role=option]");if(li)pick(+li.dataset.i)};
+amt.oninput=render;
+amt.onblur=()=>{const n=+amt.value.replace(/\D/g,"");amt.value=n?fmt(n):""};
+function render(){const n=+amt.value.replace(/\D/g,"")||0,v=n*sel[2];
+$("out").innerHTML=`${fmt(n)} VND ≈ <strong>${fmt(v)} ${sel[0]}</strong>`;
+$("fxnote").innerHTML=`<small>1 ${sel[0]} ≈ ${fmt(1/sel[2])} VND. ${live?`Live rate, updated ${live}.`:`Offline estimate: live rates could not be loaded.`} <a href="https://www.google.com/finance/quote/${sel[0]}-VND" target="_blank" rel="noopener">Check today’s rate</a>. Banks and money changers add their own margin. Rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API</a>.</small>`}
+let live="";
+fetch("https://open.er-api.com/v6/latest/USD").then(r=>r.json()).then(d=>{
+if(d.result!=="success"||!d.rates||!d.rates.VND)throw new Error("bad data");
+rates.forEach(c=>{if(d.rates[c[0]])c[2]=d.rates[c[0]]/d.rates.VND});
+live=new Date(d.time_last_update_utc).toLocaleDateString("en",{dateStyle:"medium"});
+render()}).catch(()=>{});
+inp.value=lab(sel);render();
 </script>
 </body>
 </html>
